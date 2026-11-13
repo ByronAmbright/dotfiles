@@ -1,0 +1,192 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "modules": [
+    {
+      "type": "title",
+      "color": {
+        "at": "2",
+      },
+    },
+    {
+      "type": "datetime",
+      "key": "Current Date & Time ",
+      "keyColor": "green",
+    },
+
+    {
+      "type": "separator",
+      "outputColor": "2",
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#keys}{#1}{#cyan}모Hardware",
+    },
+    {
+      "type": "host",
+      "key": "├ Model ",
+      "keyColor": "cyan",
+      "format": "{5} {2} {3}",
+    },
+    {
+      "type": "display",
+      "key": "├ Display ({name})",
+      "keyColor": "cyan",
+    },
+    {
+      "type": "brightness",
+      "key": "├ Brightness",
+      "keyColor": "cyan",
+      "format": "{1}",
+      "percent": {
+        "type": ["num"],
+      },
+    },
+    {
+      "type": "cpu",
+      "key": "├ CPU   ",
+      "keyColor": "cyan",
+      "format": "{1} - {5} core @ {7} - {8}",
+      "temp": true,
+    },
+    {
+      "type": "gpu",
+      "key": "├ GPU   ",
+      "keyColor": "cyan",
+      "format": "{2} - {5} core @ {12} - {4} - {11}",
+      "temp": true,
+    },
+    {
+      "type": "memory",
+      "key": "├ Memory",
+      "keyColor": "cyan",
+    },
+    {
+      "type": "disk",
+      "key": "├ Disk  ",
+      "keyColor": "cyan",
+      "format": "{10} ({20}) - {1} / {2} ({3}) - {9}",
+    },
+    {
+      "type": "battery",
+      "key": "├ Charge",
+      "keyColor": "cyan",
+      "format": "{4}{?12} ({12} hours, {13} mins remaining){?} - {7} cycles - {6}",
+      "temp": true,
+      "percent": {
+        "green": 51,
+        "cyan": 11,
+      },
+    },
+    {
+      "type": "poweradapter",
+      "key": "├ Power Adapter",
+      "keyColor": "cyan"
+    },
+    {
+      "type": "camera",
+      "key": "├ Camera",
+      "keyColor": "cyan",
+      "format": "{1} - {5} x {6} px",
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#keys}{#1}{#magenta} Software",
+    },
+    {
+      "type": "terminal",
+      "key": "├ Terminal",
+      "keyColor": "magenta",
+    },
+    {
+      "type": "os",
+      "key": "├ OS Ver",
+      "keyColor": "magenta",
+      "format": "{2} {10} {8} - {12}",
+    },
+    {
+      "type": "kernel",
+      "key": "│ Kernel",
+      "keyColor": "magenta",
+    },
+    {
+      "type": "uptime",
+      "key": "├ Uptime",
+      "keyColor": "magenta",
+    },
+    {
+      "type": "command",
+      "key": "├ OS Age ",
+      "keyColor": "magenta",
+      "text": "birth=$(stat -c %W /); now=$(date +%s); age=$(( (now - birth) / 86400 )); echo \"$age days\"",
+    },
+    {
+      "type": "shell",
+      "key": "├ Shell ",
+      "keyColor": "magenta",
+    },
+    {
+      "type": "processes",
+      "key": "├ Processes ",
+      "keyColor": "magenta",
+    },
+    {
+      "type": "packages",
+      "key": "├ Packages  ",
+      "keyColor": "magenta",
+    },
+    {
+      "type": "command",
+      "key": "└ Apps  ",
+      "keyColor": "magenta",
+      "text": "USER_EXCLUDES='Safari.app'; USER_APPS=$(find /Applications -maxdepth 1 -name '*.app' -prune | grep -v -E \"($USER_EXCLUDES)\" | wc -l | xargs); SYSTEM_APPS=$( (find /System/Applications -maxdepth 1 -name '*.app' -prune; find /System/Applications/Utilities -maxdepth 1 -name '*.app' -prune) | wc -l | xargs); if [ -d /Applications/Safari.app ]; then SYSTEM_APPS=$((SYSTEM_APPS + 1)); fi; TOTAL=$((USER_APPS + SYSTEM_APPS)); echo \"Total: $TOTAL - User: $USER_APPS - System: $SYSTEM_APPS\"",
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#keys}{#1}{#yellow}ᯤ Connectivity",
+    },
+    {
+      "type": "publicip",
+      "key": "├ Pub IP",
+      "keyColor": "yellow",
+      "format": "{1} - {2}",
+    },
+    {
+      "type": "localip",
+      "key": "├ Loc IP",
+      "keyColor": "yellow",
+      "format": "{1} - {3}",
+      "showMac": true,
+    },
+    {
+      "type": "dns",
+      "key": "├ DNS   ",
+      "keyColor": "yellow",
+    },
+    {
+      "type": "wifi",
+      "key": "├ Wi-Fi ",
+      "keyColor": "yellow",
+      "format": "{4} - {7} - {13} GHz - {6} - {10}",
+    },
+    {
+      "type": "bluetooth",
+      "key": "├ BT Dev",
+      "keyColor": "yellow",
+      "format": "{1} - {4}",
+    },
+    {
+      "type": "bluetoothradio",
+      "key": "└ BT Ver",
+      "keyColor": "yellow",
+      "format": "{5}",
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "\u001b[31m⬤ \u001b[33m⬤ \u001b[32m⬤ \u001b[36m⬤ \u001b[34m⬤ \u001b[35m⬤ \u001b[37m⬤ \u001b[90m⬤\u001b[0m",
+    },
+  ],
+}

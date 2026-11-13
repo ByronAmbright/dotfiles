@@ -1,5 +1,4 @@
 #!/bin/bash
-set -euo pipefail
 ########################################################################################################################
 # Aliases                                                                                                              #
 ########################################################################################################################
@@ -57,7 +56,7 @@ alias pycharm='xterm -e pycharm &'
 # Ripgrep                                                  #
 ############################################################
 
-rg_hyperlink_format=
+rg_hyperlink_format="vscode"
 if ! in_SSH_session; then
     if [[ "$(is_wsl)" == "yes" ]]; then
         rg_hyperlink_format="vscode://file//{wslprefix}{path}:{line}:{column}"
@@ -69,6 +68,8 @@ else
         rg_hyperlink_format="vscode://vscode-remote/ssh-remote+wncuser@amibright-work-windows:2222{path}:{line}:{column}"
     fi
 fi
+
+
 
 alias rg="rg --hyperlink-format=$rg_hyperlink_format"
 
@@ -82,6 +83,7 @@ alias kc='kubectl'
 ############################################################
 # Misc                                                     #
 ############################################################
+alias python=python3
 alias pip=pip3
 alias p="ps aux | grep "
 
@@ -91,3 +93,5 @@ alias p="ps aux | grep "
 if command -v gsed >/dev/null 2>&1; then
     alias sed=gsed
 fi
+
+alias start_dev_firefox="/Applications/Firefox\ Developer\ Edition.app/Contents/MacOS/firefox -start-debugger-server 6000 &"

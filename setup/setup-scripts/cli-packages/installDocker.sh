@@ -1,5 +1,4 @@
 #!/bin/bash
-set -ueo pipefail
 
 echo "Installing Docker"
 

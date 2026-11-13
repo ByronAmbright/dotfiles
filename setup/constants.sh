@@ -40,10 +40,18 @@ DOTFILES_SECRET_REPO_ROOT=$(cd "$REPO_ROOT"/dotfiles-secret && pwd)
 ############################################################
 readonly CONFIG_DIR="$HOME/.config"
 SSH_DIR="$HOME/.ssh"
+readonly OH_MY_ZSH_DIR="$HOME/.oh-my-zsh"
 readonly GIT_CONFIG_DIR="$CONFIG_DIR/git"
+
 readonly TAILSPING_CONFIG_DIR="$CONFIG_DIR/tailspin"
+readonly FASTFETCH_CONFIG_DIR="$CONFIG_DIR/fastfetch"
+readonly KARABINER_CONFIG_DIR="$CONFIG_DIR/karabiner"
+
 readonly COPILOT_HOME_DIR="$HOME/.copilot"
-readonly COPILOT_GIT_COMMIT_SKILL_DIR="$COPILOT_HOME_DIR/skills/git-commit-message"
+readonly COPILOT_SKILL_DIR="$COPILOT_HOME_DIR/skills/git-commit-message"
+readonly COPILOT_INSTRUCTIONS_DIR="$COPILOT_HOME_DIR/instructions/"
+readonly COPILOT_GIT_COMMIT_SKILL_DIR="$COPILOT_SKILL_DIR/git-commit-message"
+readonly COPILOT_GIT_COMMIT_SKILL_REFERENCES_DIR="$COPILOT_GIT_COMMIT_SKILL_DIR/references"
 
 ############################################################
 # Standard Folder Locations Variables                      #
@@ -100,9 +108,12 @@ readonly BASH_LIBRARY_FILE="$REPO_BIN_DIR/.bash_library"
 ############################################################
 readonly DIRCOLORS_CONFIG_FILE="$REPO_CONFIG_DIR/.dircolors"
 readonly RIPGREP_CONFIG_FILE="$REPO_CONFIG_DIR/.ripgreprc"
+readonly REPLACEMENTS_CONF_FILE="$REPO_CONFIG_DIR/replacements.conf"
 readonly XRESOURCES_RESOURCE_FILE="$REPO_CONFIG_DIR/.Xresources"
 readonly GIT_CONFIG_FILE="$REPO_CONFIG_DIR/git/config"
 readonly TAILSPIN_CONFIG_FOLDER="$REPO_CONFIG_DIR/tailspin/"
+readonly FASTFETCH_CONFIG_FOLDER="$REPO_CONFIG_DIR/fastfetch/"
+readonly KARABINER_CONFIG_FOLDER="$REPO_CONFIG_DIR/karabiner"
 
 ############################################################
 # AI Files                                                 #

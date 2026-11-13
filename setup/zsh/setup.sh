@@ -29,6 +29,15 @@ echo -e "\nRunning Bash Setup First"
 
 echo -e "\nDone running Bash setup"
 
+echo -e "\nInstalling Oh My Zsh"
+
+if [ ! -d "$OH_MY_ZSH_DIR" ]; then
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+fi
+
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && curl -L https://iterm2.com/shell_integration/install_shell_integration.sh | bash
+
 
 echo -e "\nRunning Macos Specific Setup"
 

@@ -1,7 +1,5 @@
 #!/bin/bash
 
-set -ueo pipefail
-
 echo "Installing cli packages through package managers"
 
 CURRENT_DIR=$(cd "$(dirname "$0")" && pwd)

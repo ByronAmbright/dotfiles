@@ -25,7 +25,7 @@ echo -e "\nCreating directories"
 mkdir -p "$CONFIG_DIR"
 mkdir -p "$GIT_CONFIG_DIR"
 mkdir -p "$HOME_BIN"
-
+mkdir -p "$COPILOT_HOME_DIR"
 
 sudo mkdir -p "$INTELLJ_IDEA_INSTALL_FOLDER"
 sudo mkdir -p "$PYCHARM_INSTALL_FOLDER"
@@ -74,11 +74,17 @@ done
 create_symlink_if_necessary_into_dir "$XRESOURCES_RESOURCE_FILE" "$HOME"
 create_symlink_if_necessary_into_dir "$DIRCOLORS_CONFIG_FILE" "$CONFIG_DIR"
 create_symlink_if_necessary_into_dir "$RIPGREP_CONFIG_FILE" "$CONFIG_DIR"
+create_symlink_if_necessary_into_dir "$REPLACEMENTS_CONF_FILE" "$CONFIG_DIR"
 create_symlink_if_necessary_into_dir "$GIT_CONFIG_FILE" "$GIT_CONFIG_DIR"
 create_symlink_if_necessary "$TAILSPIN_CONFIG_FOLDER" "$TAILSPING_CONFIG_DIR"
+create_symlink_if_necessary "$FASTFETCH_CONFIG_FOLDER" "$FASTFETCH_CONFIG_DIR"
+create_symlink_if_necessary "$KARABINER_CONFIG_FOLDER" "$KARABINER_CONFIG_DIR"
 
 create_symlink_if_necessary "$INTELLJ_IDEA_RUN_SCRIPT" "$INTELLJ_IDEA_USR_LOCAL_BIN"
 create_symlink_if_necessary "$PYCHARM_RUN_SCRIPT" "$PYCHARM_USR_LOCAL_BIN"
+
+create_symlink_if_necessary_into_dir "$AI_INSTRUCTIONS_CONFIG_FOLDER" "$COPILOT_HOME_DIR"
+create_symlink_if_necessary_into_dir "$AI_SKILLS_CONFIG_FOLDER" "$COPILOT_HOME_DIR"
 
 if [[ ! "$(osname)" == "MacOSX" ]]; then
     create_symlink_if_necessary "$RIPGREP_RUN_SCRIPT" "$RIPGREP_USR_LOCAL_BIN"
@@ -87,8 +93,5 @@ fi
 if [ -d "$DOTFILES_SECRET_REPO_ROOT" ]; then
     . "$DOTFILES_SECRET_REPO_ROOT/setup/bash/setup.sh"
 fi
-
-create_symlink_if_necessary_into_dir "$AI_INSTRUCTIONS_CONFIG_FOLDER" "$COPILOT_HOME_DIR"
-create_symlink_if_necessary_into_dir "$AI_SKILLS_CONFIG_FOLDER" "$COPILOT_HOME_DIR"
 
 echo -e "\n\nDone! Please run 'bash -l' in the bash shell to apply changes"

@@ -28,7 +28,7 @@ _addpath "$HOME"/repos/dotfiles/bin
 _addpath_if_exists "$$ANDROID_HOME"/platform-tools
 _addpath_if_exists "$$ANDROID_HOME"/tools
 _addpath_if_exists $(brew --prefix coreutils)/libexec/gnubin
-
+_addpath_if_exists $(brew --prefix libpq)/bin
 export PATH
 
 [[ -f ~/.path_secret ]] && . ~/.path_secret
