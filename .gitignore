@@ -46,3 +46,4 @@ Thumbs.db
 # Secret files #
 ################
 commit-examples.md
+config/replacements.conf

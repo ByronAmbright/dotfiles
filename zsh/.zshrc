@@ -96,7 +96,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" # This loads nvm
 [ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" # This loads nvm bash_completion
 # nvm i 22.22.1
-nvm i 24.22.1
+nvm i 24.22.3
 
 # # Load autocompletions.
 # source <(ng completion script)
@@ -107,3 +107,11 @@ export TIMEFMT="%J   %U user %S system %P cpu %*E total"
 
 LOGO=$(get_random_logo_for_fastfetch)
 fastfetch --logo "$LOGO"
+
+# pnpm
+export PNPM_HOME='/Users/bambright/Library/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end

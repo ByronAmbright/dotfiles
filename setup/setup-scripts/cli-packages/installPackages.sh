@@ -37,7 +37,7 @@ elif [[ "$(osname)" == "MacOSX" ]]; then
   echo -e "\nDownloading MacOSX dependencies if necessary"
   brew update
   brew upgrade
-  brew bundle --file ${REPO_ROOT}/config/Brewfile
+  brew bundle --file ${REPO_ROOT}/config/Brewfile || echo "Warning: brew bundle reported failures; continuing"
   brew cleanup
 elif [[ "$(osname)" == "CentOS" ]]; then
   echo -e "\nDownloading CentOS dependencies if necessary"

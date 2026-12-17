@@ -97,6 +97,7 @@ dotfiles_to_load+=("$HOME/.bash_prompt")
 dotfiles_to_load+=("$HOME/.bash_aliases")
 dotfiles_to_load+=("$HOME/.bash_exports")
 dotfiles_to_load+=("$HOME/.bash_library")
+dotfiles_to_load+=("$HOME/.bash_library_private")
 
 # Load our dotfiles.
 for file in "${dotfiles_to_load[@]}"; do

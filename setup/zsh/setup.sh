@@ -35,10 +35,6 @@ if [ ! -d "$OH_MY_ZSH_DIR" ]; then
     sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
 fi
 
-
-test -e "${HOME}/.iterm2_shell_integration.zsh" && curl -L https://iterm2.com/shell_integration/install_shell_integration.sh | bash
-
-
 echo -e "\nRunning Macos Specific Setup"
 
 if [[ "$(osname)" == "MacOSX" ]]; then
@@ -58,5 +54,7 @@ symlink_or_symlink_as_alt_name_as_necessary "$ZSH_PLUGINS_FILE" "$HOME"
 if [[ "$(osname)" == "MacOSX" ]]; then
     symlink_or_symlink_as_alt_name_as_necessary "$ZSH_MACOS_FILE" "$HOME"
 fi
+
+test -e "${HOME}/.iterm2_shell_integration.zsh" && curl -L https://iterm2.com/shell_integration/install_shell_integration.sh | bash
 
 echo -e "\n\nDone! Please run 'zsh -l' in the zsh shell to apply changes"
