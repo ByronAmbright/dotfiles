@@ -22,7 +22,11 @@ function create_symlink_if_necessary() {
         fi
 
         echo "Symlink exists, but points to an incorrect location, will remove and recreate"
-        rm "$target_file_path"
+        if [ -w "$(dirname "$target_file_path")" ]; then
+            rm "$target_file_path"
+        else
+            sudo rm "$target_file_path"
+        fi
     fi
 
     if [ -e "$target_file_path" ] ; then
@@ -32,7 +36,11 @@ function create_symlink_if_necessary() {
 
     if [ -e "$source_file_path" ] ; then
         echo "Creating a symlink now."
-        sudo ln -s "$source_file_path" "$target_file_path"
+        if [ -w "$(dirname "$target_file_path")" ]; then
+            ln -s "$source_file_path" "$target_file_path"
+        else
+            sudo ln -s "$source_file_path" "$target_file_path"
+        fi
     else
         echo "File ${source_file_name} not found. Skipping symlink creation"
     fi
@@ -50,8 +58,8 @@ function create_symlink_if_necessary_into_dir() {
 
     echo "Figuring out symlink details to symlink $source_file_path into $target_folder"
 
-  create_symlink_if_necessary $source_file_path $target_file_path
-  return 0
+    create_symlink_if_necessary "$source_file_path" "$target_file_path"
+    return 0
 }
 
 function symlink_or_symlink_as_alt_name_as_necessary() {
@@ -71,12 +79,12 @@ function symlink_or_symlink_as_alt_name_as_necessary() {
 
         echo "File already exists but is not a symlink. Will symlink as ${target_file_name}"
 
-        create_symlink_if_necessary $source_file_path $renamed_file_path
+        create_symlink_if_necessary "$source_file_path" "$renamed_file_path"
         return 0
     fi
 
-  create_symlink_if_necessary $source_file_path $target_file_path
-  return 0
+    create_symlink_if_necessary "$source_file_path" "$target_file_path"
+    return 0
 }
 
 function remove_symlinks_of_source_file() {
@@ -86,12 +94,13 @@ function remove_symlinks_of_source_file() {
     # Use $HOME as the default search location if a search path isnt provided
     local search_path="${2:-$HOME}"
 
-    if [ ! -f $source_file_path ]; then
+    # -e (not -f) so that symlinked directories are handled too
+    if [ ! -e "$source_file_path" ]; then
       echo "source_file_path: '${source_file_path}' does not exist. Skipping!"
       return 0
     fi
 
-    if [ ! -d $search_path ]; then
+    if [ ! -d "$search_path" ]; then
       echo "search_path '${search_path}' directory does not exist. Skipping!"
       return 0
     fi
@@ -102,7 +111,11 @@ function remove_symlinks_of_source_file() {
         echo "Found $file_found in $search_path that has the same file link as $source_file_path"
         if [ "$(readlink "$file_found")" -ef "$source_file_path" ] ; then
             echo "Removing symlink of $source_file_path found at $file_found"
-            sudo rm "$file_found"
+            if [ -w "$(dirname "$file_found")" ]; then
+                rm "$file_found"
+            else
+                sudo rm "$file_found"
+            fi
         fi
     done < <(find -L "$search_path" -maxdepth 1 -samefile "$source_file_path" -print0)
 }
@@ -111,17 +124,18 @@ function remove_symlinks_of_source_file() {
 # Find Functions                                                                         #
 ##########################################################################################
 
-function find_directory_with_highest_build_number() {
+# Runs in a subshell so the caller's working directory is not changed.
+function find_directory_with_highest_build_number() (
   local directory_to_search="$1"
   local build_name="$2"
 
-  cd "$directory_to_search"
+  cd "$directory_to_search" || return 1
 
   local latest_build_directory
   latest_build_directory=$(find . -maxdepth 1 -name "*${build_name}[0-9]*" -type d | sed "s/.\/${build_name}//" | sort -n | tail -1)
 
   echo "${build_name}${latest_build_directory}"
-}
+)
 
 function find_files_with_same_name() {
   local directory_to_search="$1"
@@ -142,8 +156,8 @@ function find_files_with_same_name() {
 # find a file with a pattern in name:
 function ff() { /usr/bin/find . -type f -iname '*'$*'*' -ls ; }
 
-# find a directory with a pattern in name:
-function fd() { /usr/bin/find . -type d -iname '*'$*'*' -ls ; }
+# find a directory with a pattern in name (named fdir so it does not shadow the `fd` tool):
+function fdir() { /usr/bin/find . -type d -iname '*'$*'*' -ls ; }
 
 # find a file with pattern $1 in name and Execute $2 on it:
 function fe() { /usr/bin/find . -type f -iname '*'${1:-}'*' -exec ${2:-file} {} \;  ; }
@@ -168,26 +182,29 @@ function find_large_files_between() {
 }
 
 # Example usage list_50_largest_files "./.nvm/*"
-function find_50_largest_folders() {
-  local excludeDirs="${1:-}" # example "./mnt/*""
-
-  excludeDirsFlag=""
-  if [ ! -z ${excludeDirs+x} ]; then
-    excludeDirsFlag="--exclude=$excludeDirs"
+# Builds `du` arguments (sizes in MB) that work with both GNU and BSD/macOS du.
+function _du_args_with_exclude() {
+  local excludeDirs="${1:-}"
+  _du_args=(-a -m)
+  if [ -n "$excludeDirs" ]; then
+    if du --version >/dev/null 2>&1; then
+      _du_args+=("--exclude=$excludeDirs")   # GNU du
+    else
+      _du_args+=(-I "$excludeDirs")          # BSD du
+    fi
   fi
+}
 
-  du -aBM "$excludeDirsFlag" | sort -nr | head -n 50 | more
+function find_50_largest_folders() {
+  local excludeDirs="${1:-}" # example "./mnt/*"
+  _du_args_with_exclude "$excludeDirs"
+  du "${_du_args[@]}" 2>/dev/null | sort -nr | head -n 50 | more
 }
 
 function find_largest_folders() {
-  local excludeDirs="${1:-}" # example "./mnt/*""
-
-  excludeDirsFlag=""
-  if [ ! -z ${excludeDirs+x} ]; then
-    excludeDirsFlag="--exclude=$excludeDirs"
-  fi
-
-  du -aBM "$excludeDirsFlag" | sort -nr | more
+  local excludeDirs="${1:-}" # example "./mnt/*"
+  _du_args_with_exclude "$excludeDirs"
+  du "${_du_args[@]}" 2>/dev/null | sort -nr | more
 }
 
 function find_largest_files() {
@@ -195,7 +212,7 @@ function find_largest_files() {
 }
 
 function find_50_largest_files() {
-  du -aBM 2>/dev/null | sort -nr | head -n 50 | more
+  du -am 2>/dev/null | sort -nr | head -n 50 | more
 }
 
 ##########################################################################################
@@ -282,12 +299,13 @@ function create_new_parent_directory_for_file() {
 # File Name Functions                                                                    #
 ##########################################################################################
 
-function remove_substring_from_directory_name() {
+# Runs in a subshell so the caller's working directory is not changed.
+function remove_substring_from_directory_name() (
 
   local directory_to_search="$1"
   local substring_to_remove="$2"
 
-	cd "${directory_to_search}"
+  cd "${directory_to_search}" || return 1
 
   for dir in */; do # Loop through all directories in the current directory
       # Remove the trailing slash for cleaner name handling
@@ -300,15 +318,16 @@ function remove_substring_from_directory_name() {
           mv "$dir_name" "$NEW_DIR_NAME"
       fi
   done
-}
+)
 
-function replace_substring_from_directory_name() {
+# Runs in a subshell so the caller's working directory is not changed.
+function replace_substring_from_directory_name() (
 
   local directory_to_search="$1"
   local substring_to_remove="$2"
   local substring_to_replace_with="$3"
 
-	cd "${directory_to_search}"
+  cd "${directory_to_search}" || return 1
 
   for dir in */; do # Loop through all directories in the current directory
       # Remove the trailing slash for cleaner name handling
@@ -316,45 +335,51 @@ function replace_substring_from_directory_name() {
 
       # Check if the directory name does NOT contain the substring
       if [[ "$dir_name" =~ "$substring_to_remove" ]]; then
-          NEW_DIR_NAME=${file_name/"$substring_to_remove"/"$substring_to_replace_with"}
+          NEW_DIR_NAME=${dir_name/"$substring_to_remove"/"$substring_to_replace_with"}
           echo "Renaming '$dir_name' to '$NEW_DIR_NAME'"
           mv "$dir_name" "$NEW_DIR_NAME"
       fi
   done
-}
+)
 
-function remove_substring_from_file_name() {
+# Runs in a subshell so the caller's working directory is not changed.
+# Only the file name is changed, never the directory part of the path.
+function remove_substring_from_file_name() (
 
   local directory_to_search="$1"
   local substring_to_remove="$2"
 
-	cd "${directory_to_search}"
+  cd "${directory_to_search}" || return 1
 
-  for file_name in "${directory_to_search}"/*; do # Loop through all files in the current directory
-      if [[ "$file_name" =~ "$substring_to_remove" ]]; then
-          NEW_DIR_NAME=${file_name//"$substring_to_remove"}
-          echo "Renaming '$file_name' to '$NEW_DIR_NAME'"
-          mv "$file_name" "$NEW_DIR_NAME"
+  for file_name in *; do # Loop through all files in the current directory
+      [[ -f "$file_name" ]] || continue
+      if [[ "$file_name" == *"$substring_to_remove"* ]]; then
+          new_file_name=${file_name//"$substring_to_remove"}
+          echo "Renaming '$file_name' to '$new_file_name'"
+          mv "$file_name" "$new_file_name"
       fi
   done
-}
+)
 
-function replace_substring_from_file_name() {
+# Runs in a subshell so the caller's working directory is not changed.
+# Only the file name is changed, never the directory part of the path.
+function replace_substring_from_file_name() (
 
   local directory_to_search="$1"
   local substring_to_remove="$2"
   local substring_to_replace_with="$3"
 
-	cd "${directory_to_search}"
+  cd "${directory_to_search}" || return 1
 
-  for file_name in "${directory_to_search}"/*; do # Loop through all files in the current directory
-      if [[ "$file_name" =~ "$substring_to_remove" ]]; then
+  for file_name in *; do # Loop through all files in the current directory
+      [[ -f "$file_name" ]] || continue
+      if [[ "$file_name" == *"$substring_to_remove"* ]]; then
           new_file_name=${file_name/"$substring_to_remove"/"$substring_to_replace_with"}
           echo "Renaming '$file_name' to '$new_file_name'"
           mv "$file_name" "$new_file_name"
       fi
   done
-}
+)
 
 ##########################################################################################
 # File Meta Functions                                                                    #

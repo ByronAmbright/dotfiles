@@ -22,6 +22,7 @@ unset file
 
 if [[ "$(osname)" == "Ubuntu" ]]; then
   echo -e "\nDownloading Ubuntu dependencies if necessary"
+  curl -1sLf 'https://dl.cloudsmith.io/public/task/task/setup.deb.sh' | sudo -E bash
   sudo apt update -y
   sudo apt upgrade -y
   sudo apt autoremove -y
@@ -31,8 +32,10 @@ if [[ "$(osname)" == "Ubuntu" ]]; then
     ruby p7zip-full zip unzip rlwrap nmap ldap-utils pinentry-tty pass
     gnupg xmlstarlet lsb-release gnome-system-monitor xterm gedit gimp
     nautilus pcmanfm btop vim python3-virtualenvwrapper npm speedtest-cli
+    fastfetch
   )
   sudo apt install -y "${ubuntu_packages[@]}"
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 elif [[ "$(osname)" == "MacOSX" ]]; then
   echo -e "\nDownloading MacOSX dependencies if necessary"
   brew update

@@ -25,12 +25,16 @@ _addpath_if_exists() {
 _addpath "$HOME"/.local/bin
 _addpath "$HOME"/repos/dotfiles/bin
 _addpath "$HOME"/repos/dotfiles/bin/bash
-_addpath_if_exists "$$ANDROID_HOME"/platform-tools
-_addpath_if_exists "$$ANDROID_HOME"/tools
-_addpath_if_exists $(brew --prefix coreutils)/libexec/gnubin
-_addpath_if_exists /usr/local/bin # this ought to be last so ~/bin is first in path
-_addpath_if_exists "$HOME"/bin # this ought to be last so ~/bin is first in path
+_addpath_if_exists "$ANDROID_HOME"/platform-tools
+_addpath_if_exists "$ANDROID_HOME"/tools
+# Homebrew's prefix is exported by `brew shellenv`; fall back to asking brew once.
+if [ -z "${HOMEBREW_PREFIX:-}" ] && command -v brew >/dev/null 2>&1; then
+    HOMEBREW_PREFIX="$(brew --prefix)"
+fi
+[ -n "${HOMEBREW_PREFIX:-}" ] && _addpath_if_exists "$HOMEBREW_PREFIX"/opt/coreutils/libexec/gnubin
+_addpath_if_exists /usr/local/bin
 _addpath_if_exists "$HOME"/go/bin
+_addpath_if_exists "$HOME"/bin # this ought to be last so ~/bin is first in path
 
 export PATH
 

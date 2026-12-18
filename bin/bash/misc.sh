@@ -5,9 +5,10 @@
 
 
 function get_random_logo_for_fastfetch() {
-  dir="$HOME/.config/fastfetch/ascii"
+  local dir="$HOME/.config/fastfetch/ascii" files
   files=("$dir"/*.txt)
-  echo "${files[RANDOM % ${#files[@]}]}"
+  # Slice syntax is 0-based in both bash and zsh (plain zsh array indexes start at 1).
+  echo "${files[@]:$((RANDOM % ${#files[@]})):1}"
 }
 
 
@@ -32,12 +33,10 @@ function migrate_tar_to_docker_volume() {
   done
 }
 
+# Returns success when running inside a Docker or Kubernetes container.
+# Uses return (not exit) because this is sourced into the interactive shell.
 function isInContainer() {
-  if grep -q docker /proc/1/cgroup || grep -q kubepods /proc/1/cgroup; then
-    exit 0
-  else
-    exit 1
-  fi
+  [[ -r /proc/1/cgroup ]] && grep -qE 'docker|kubepods' /proc/1/cgroup
 }
 
 ##########################################################################################

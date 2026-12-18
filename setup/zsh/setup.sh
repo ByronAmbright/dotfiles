@@ -5,8 +5,6 @@ CURRENT_DIR=$(cd "$(dirname "$0")" && pwd)
 REPO_ROOT=$(cd "$CURRENT_DIR"/../.. && pwd)
 SETUP_DIR_RELATIVE=$REPO_ROOT/setup
 
-echo -e "Setting up dotfiles and environment"
-
 source "$SETUP_DIR_RELATIVE/constants.sh"
 
 function_files_to_load=()
@@ -25,6 +23,7 @@ echo -e "Setting up dotfiles and environment"
 
 echo -e "\nRunning Bash Setup First"
 
+DOTFILES_SETUP_SHELL=zsh
 . "$SETUP_BASH_DIR/setup.sh"
 
 echo -e "\nDone running Bash setup"
@@ -50,11 +49,15 @@ echo -e "\n\nCreating symlinks"
 symlink_or_symlink_as_alt_name_as_necessary "$ZSH_ZSHRC_FILE" "$HOME"
 symlink_or_symlink_as_alt_name_as_necessary "$ZSH_EXPORTS_FILE" "$HOME"
 symlink_or_symlink_as_alt_name_as_necessary "$ZSH_OPTIONS_FILE" "$HOME"
+symlink_or_symlink_as_alt_name_as_necessary "$ZSH_PATH_FILE" "$HOME"
 symlink_or_symlink_as_alt_name_as_necessary "$ZSH_PLUGINS_FILE" "$HOME"
 if [[ "$(osname)" == "MacOSX" ]]; then
     symlink_or_symlink_as_alt_name_as_necessary "$ZSH_MACOS_FILE" "$HOME"
 fi
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && curl -L https://iterm2.com/shell_integration/install_shell_integration.sh | bash
+# Install iTerm2 shell integration only if it isn't already installed.
+if [[ ! -e "${HOME}/.iterm2_shell_integration.zsh" ]]; then
+    curl -fsSL https://iterm2.com/shell_integration/install_shell_integration.sh | bash
+fi
 
 echo -e "\n\nDone! Please run 'zsh -l' in the zsh shell to apply changes"

@@ -9,14 +9,16 @@ set -euo pipefail
 [[ -n "${_DOTFILES_CONSTANTS_LOADED:-}" ]] && return 0
 readonly _DOTFILES_CONSTANTS_LOADED=1
 
-# Source utility functions (go_back_until_match)
+# Source utility functions
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/utils.sh"
 
 ############################################################
 # Source Location Variables                                #
 ############################################################
+# Resolved from this file's location so setup works from any working directory
+# and regardless of what the clone folder is called.
 CURRENT_DIR=$(cd "$(dirname "$0")" && pwd)
-REPO_ROOT=$(go_back_until_match "dotfiles")
+REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 readonly SETUP_DIR="$REPO_ROOT/setup"
 readonly SETUP_BASH_DIR="$SETUP_DIR/bash"
 readonly SETUP_ZSH_DIR="$SETUP_DIR/zsh"
@@ -33,7 +35,8 @@ readonly REPO_BASH_BIN_DIR="$REPO_BIN_DIR/bash"
 ############################################################
 # Secret Source Location Variables                         #
 ############################################################
-DOTFILES_SECRET_REPO_ROOT=$(cd "$REPO_ROOT"/dotfiles-secret && pwd)
+# Not resolved with `cd` so a missing (uncloned) submodule doesn't abort setup under `set -e`.
+DOTFILES_SECRET_REPO_ROOT="$REPO_ROOT/dotfiles-secret"
 
 ############################################################
 # Target Location Variables                                #
@@ -43,12 +46,12 @@ SSH_DIR="$HOME/.ssh"
 readonly OH_MY_ZSH_DIR="$HOME/.oh-my-zsh"
 readonly GIT_CONFIG_DIR="$CONFIG_DIR/git"
 
-readonly TAILSPING_CONFIG_DIR="$CONFIG_DIR/tailspin"
+readonly TAILSPIN_CONFIG_DIR="$CONFIG_DIR/tailspin"
 readonly FASTFETCH_CONFIG_DIR="$CONFIG_DIR/fastfetch"
 readonly KARABINER_CONFIG_DIR="$CONFIG_DIR/karabiner"
 
 readonly COPILOT_HOME_DIR="$HOME/.copilot"
-readonly COPILOT_SKILL_DIR="$COPILOT_HOME_DIR/skills/git-commit-message"
+readonly COPILOT_SKILL_DIR="$COPILOT_HOME_DIR/skills"
 readonly COPILOT_INSTRUCTIONS_DIR="$COPILOT_HOME_DIR/instructions/"
 readonly COPILOT_GIT_COMMIT_SKILL_DIR="$COPILOT_SKILL_DIR/git-commit-message"
 readonly COPILOT_GIT_COMMIT_SKILL_REFERENCES_DIR="$COPILOT_GIT_COMMIT_SKILL_DIR/references"

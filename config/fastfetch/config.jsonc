@@ -119,7 +119,7 @@
       "type": "command",
       "key": "├ OS Age ",
       "keyColor": "magenta",
-      "text": "birth=$(stat -c %W /); now=$(date +%s); age=$(( (now - birth) / 86400 )); echo \"$age days\"",
+      "text": "birth=$(stat -c %W / 2>/dev/null || /usr/bin/stat -f %B / 2>/dev/null); if [ \"${birth:-0}\" -gt 0 ] 2>/dev/null; then echo \"$(( ($(date +%s) - birth) / 86400 )) days\"; else echo unknown; fi",
     },
     {
       "type": "shell",

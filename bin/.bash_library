@@ -3,8 +3,6 @@
 # Bring in bash functions and scripts                                                                                  #
 ########################################################################################################################
 
-echo -e "Loading in bash functions and scripts"
-
 HOME_BIN_DIRECTORY="$HOME/bin"
 
 function_files_to_load=()

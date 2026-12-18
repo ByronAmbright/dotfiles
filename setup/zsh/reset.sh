@@ -5,8 +5,6 @@ CURRENT_DIR=$(cd "$(dirname "$0")" && pwd)
 REPO_ROOT=$(cd "$CURRENT_DIR"/../.. && pwd)
 SETUP_DIR_RELATIVE=$REPO_ROOT/setup
 
-echo -e "Setting up dotfiles and environment"
-
 source "$SETUP_DIR_RELATIVE/constants.sh"
 
 function_files_to_load=()
@@ -27,10 +25,9 @@ echo "Removing symlinks"
 remove_symlinks_of_source_file "$ZSH_ZSHRC_FILE"
 remove_symlinks_of_source_file "$ZSH_EXPORTS_FILE"
 remove_symlinks_of_source_file "$ZSH_OPTIONS_FILE"
+remove_symlinks_of_source_file "$ZSH_PATH_FILE"
 remove_symlinks_of_source_file "$ZSH_PLUGINS_FILE"
 remove_symlinks_of_source_file "$ZSH_MACOS_FILE"
 
-echo "Removing directories if they are empty"
-
-echo "Done Resetting! Please run 'zsh -l' in the bash shell to apply changes"
+echo "Done Resetting! Please run 'zsh -l' in the zsh shell to apply changes"
 

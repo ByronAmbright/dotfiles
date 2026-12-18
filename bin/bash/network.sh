@@ -178,10 +178,7 @@ function autoSetHostsFileToBasedOnNetwork() {
 # SSH Functions                                                                          #
 ##########################################################################################
 
+# Returns success when the current shell is running over SSH.
 function in_SSH_session() {
-  if [[ -z ${SSH_CONNECTION+x} ]]; then
-    return 0
-  else
-    return 1
-  fi
+  [[ -n "${SSH_CONNECTION:-}" ]]
 }

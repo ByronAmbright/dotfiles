@@ -14,7 +14,7 @@ esac
 # Shopt commands                                                                         #
 ##########################################################################################
 
-if [ "$(ps -p $$ -ocomm=)" = "bash" ]; then
+if [ -n "${BASH_VERSION:-}" ]; then
     # Check the window size after each command and, if necessary,
     # update the values of LINES and COLUMNS.
     shopt -s checkwinsize
@@ -64,7 +64,7 @@ fi
 # enable programmable completion features (you don't need to enable
 # this, if it's already enabled in /etc/bash.bashrc and /etc/profile
 # sources /etc/bash.bashrc).
-if [ "$(ps -p $$ -ocomm=)" = "bash" ]; then
+if [ -n "${BASH_VERSION:-}" ]; then
     if ! shopt -oq posix; then
         if [ -f /usr/share/bash-completion/bash_completion ]; then
         . /usr/share/bash-completion/bash_completion
@@ -111,8 +111,9 @@ unset file
 # XRESOURCES                                               #
 ############################################################
 
-if in_SSH_session; then
-    xrdb -I$HOME ~/.Xresources
+# Only load X resources over SSH when X forwarding is actually available.
+if in_SSH_session && [ -n "${DISPLAY:-}" ] && command -v xrdb >/dev/null 2>&1; then
+    xrdb -I"$HOME" ~/.Xresources 2>/dev/null
 fi
 
 ##########################################################################################

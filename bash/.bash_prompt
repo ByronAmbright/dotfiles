@@ -4,7 +4,7 @@
 ########################################################################################################################
 
 # if .git-prompt.sh exists, set options and execute it
-if [ "$(ps -p $$ -ocomm=)" = "bash" ]; then
+if [ -n "${BASH_VERSION:-}" ]; then
     if ! shopt -oq posix; then
         GIT_PS1_SHOWDIRTYSTATE=true
         GIT_PS1_HIDE_IF_PWD_IGNORED=true

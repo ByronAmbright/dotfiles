@@ -1,4 +1,4 @@
-#!/bin/
+#!/bin/zsh
 ########################################################################################################################
 # PATH                                                                                                                 #
 ########################################################################################################################
@@ -23,12 +23,14 @@ _addpath_if_exists() {
 }
 
 _addpath "$HOME"/.local/bin
-_addpath "$HOME"/bin # this ought to be last so ~/bin is first in path
 _addpath "$HOME"/repos/dotfiles/bin
-_addpath_if_exists "$$ANDROID_HOME"/platform-tools
-_addpath_if_exists "$$ANDROID_HOME"/tools
-_addpath_if_exists $(brew --prefix coreutils)/libexec/gnubin
-_addpath_if_exists $(brew --prefix libpq)/bin
+_addpath "$HOME"/repos/dotfiles/bin/bash
+_addpath_if_exists "$HOME"/go/bin
+_addpath_if_exists "$ANDROID_HOME"/platform-tools
+_addpath_if_exists "$ANDROID_HOME"/tools
+_addpath_if_exists "$HOMEBREW_PREFIX"/opt/coreutils/libexec/gnubin
+_addpath_if_exists "$HOMEBREW_PREFIX"/opt/libpq/bin
+_addpath "$HOME"/bin # this ought to be last so ~/bin is first in path
 export PATH
 
 [[ -f ~/.path_secret ]] && . ~/.path_secret

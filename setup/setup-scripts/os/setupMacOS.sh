@@ -12,7 +12,7 @@
 # Disable the “Are you sure you want to open this application?” dialog
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 
-# Sleep the display after 15 minutes
+# Sleep the display after 120 minutes
 sudo pmset -a displaysleep 120
 
 # Disable machine sleep while charging
@@ -112,10 +112,10 @@ defaults write com.apple.dock launchanim -bool false
 # Speed up Mission Control animations
 defaults write com.apple.dock expose-animation-duration -float 0.1
 
-# Automatically hide and show the Dock
+# Keep the Dock always visible (do not auto-hide)
 defaults write com.apple.dock autohide -bool false
 
-# Don’t show recent applications in Dock
+# Show recent applications in Dock
 defaults write com.apple.dock show-recents -bool true
 
 ###############################################################################

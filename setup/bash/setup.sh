@@ -36,7 +36,8 @@ echo -e "\nDownloading dependencies if necessary"
 $CLI_PACKAGES_SETUP_SCRIPTS_DIR/installPackages.sh
 $CLI_PACKAGES_SETUP_SCRIPTS_DIR/installNodejs.sh
 
-if [[ "$(ps -p $$ -ocomm=)" == "bash" ]]; then
+# Skipped when sourced from the zsh setup, which sets DOTFILES_SETUP_SHELL=zsh.
+if [[ "${DOTFILES_SETUP_SHELL:-bash}" == "bash" ]]; then
     $CLI_PACKAGES_SETUP_SCRIPTS_DIR/installGitCompletion.sh
     $CLI_PACKAGES_SETUP_SCRIPTS_DIR/installDocker.sh
 
@@ -47,7 +48,7 @@ if [[ "$(ps -p $$ -ocomm=)" == "bash" ]]; then
     echo -e "\n\nDownloading and installing applications"
 
     $APPLICATION_SETUP_SCRIPTS_DIR/VSCode/installVSCode.sh
-fi 
+fi
 
 echo -e "\nResetting previous dotfiles repo specific if there is any"
 
@@ -68,7 +69,7 @@ create_symlink_if_necessary_into_dir "$BASH_LIBRARY_FILE" "$HOME_BIN"
 for file in "$REPO_BASH_BIN_DIR"/*; do
     if [ -f "$file" ]; then
         create_symlink_if_necessary_into_dir "$file" "$HOME_BIN"
-     fi 
+     fi
 done
 
 create_symlink_if_necessary_into_dir "$XRESOURCES_RESOURCE_FILE" "$HOME"
@@ -76,7 +77,7 @@ create_symlink_if_necessary_into_dir "$DIRCOLORS_CONFIG_FILE" "$CONFIG_DIR"
 create_symlink_if_necessary_into_dir "$RIPGREP_CONFIG_FILE" "$CONFIG_DIR"
 create_symlink_if_necessary_into_dir "$REPLACEMENTS_CONF_FILE" "$CONFIG_DIR"
 create_symlink_if_necessary_into_dir "$GIT_CONFIG_FILE" "$GIT_CONFIG_DIR"
-create_symlink_if_necessary "$TAILSPIN_CONFIG_FOLDER" "$TAILSPING_CONFIG_DIR"
+create_symlink_if_necessary "$TAILSPIN_CONFIG_FOLDER" "$TAILSPIN_CONFIG_DIR"
 create_symlink_if_necessary "$FASTFETCH_CONFIG_FOLDER" "$FASTFETCH_CONFIG_DIR"
 create_symlink_if_necessary "$KARABINER_CONFIG_FOLDER" "$KARABINER_CONFIG_DIR"
 
@@ -90,7 +91,7 @@ if [[ ! "$(osname)" == "MacOSX" ]]; then
     create_symlink_if_necessary "$RIPGREP_RUN_SCRIPT" "$RIPGREP_USR_LOCAL_BIN"
 fi
 
-if [ -d "$DOTFILES_SECRET_REPO_ROOT" ]; then
+if [ -f "$DOTFILES_SECRET_REPO_ROOT/setup/bash/setup.sh" ]; then
     . "$DOTFILES_SECRET_REPO_ROOT/setup/bash/setup.sh"
 fi
 
